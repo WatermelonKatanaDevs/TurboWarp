@@ -166,11 +166,11 @@ Q: Why can't we use code.org's storage base instead of this separate one?
 
 However, if they had stayed on Firebase and didn't migrate, managing crossplay storage would be viable but too bad.
 
-Q: My project has weird font issues when it comes to icons?
-- A: <br> Before, no icons would appear, so it's better than nothing! As to the reason, I'm unsure myself, as all the font & font paths are included in the CSS directory I had to make for Applab. So perhaps someone more knowledgeable can try to fix it, but it only happens on like 1 project that kind of does generate the icons after a few reloads; it's pretty much a non-issue at the moment.
-
 Q: Why can't I change the TTS voice gender?
 - A: <br> the TTS standin that is currently being used does not support this; it is still passed through the request if you want to run your own implementation of the service at some point. It's barely ever used, so I don't plan on upgrading the module that runs it anytime soon.
+
+Q: Why isn't audio playing?
+- A: Likely your autoplay isn't enabled. Since we dont want the site to be sabotoged; the new way projects are rendered would require a massive overhaul where the sound API runs through the parrent because the iframe child is of null origin now meaning that audio will never be allowed if autoplay is disabled.
 
 Q: Why can't you simulate it at 100%?
 - A: <br> It would defeat the purpose of trying to make projects faster. See Code.org uses an interpreter for their projects, which allows for a few things to be done that can't be accomplished within my environment, but their program runs several times slower since I am running the project without any interpreters. Much of the P5 library & the respective Applab & Gamelab APIs have been modified significantly for this purpose.
