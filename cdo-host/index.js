@@ -48,7 +48,7 @@ function target(url) {
   if (!Object.hasOwn(agents, parsed.protocol)) {
     throw 400;
   }
-  const host = parsed.hostname.replace(/^\[|\]$/g, "");
+  const host = parsed.hostname.replace(/^\\[|\\]$/g, "");
   if (net.isIP(host) && isblocked(host)) {
     throw 403;
   }
@@ -98,20 +98,28 @@ class Host {
       }
     })
     // Works for audio video or images
-    app.get("/media", async (req, res) => {
-      try {
-        const response = await recall(req.query.u);
-        const type = response.headers.get("Content-Type") || "";
-        if (!type.startsWith("image") && !type.startsWith("audio")) {
-          response.body.resume();
-          throw 415;
-        }
-        res.set(headers).type(type);
-        response.body.on("error", () => res.destroy()).pipe(res);
-      } catch (err) {
-        fail(res, err);
+    // app.get("/media", async (req, res) => {
+    //   try {
+    //     const response = await recall(req.query.u);
+    //     const type = response.headers.get("Content-Type") || "";
+    //     if (!type.startsWith("image") && !type.startsWith("audio")) {
+    //       response.body.resume();
+    //       throw 415;
+    //     }
+    //     res.set(headers).type(type);
+    //     response.body.on("error", () => res.destroy()).pipe(res);
+    //   } catch (err) {
+    //     fail(res, err);
+    //   }
+    // })
+    app.get("/media", (req, res) => {
+      if (typeof req.query.u !== "string" || !req.query.u) {
+        return res.status(400).end();
       }
-    })
+      const redirectUrl = new URL("https://proxy.watermelonkatana.workers.dev/");
+      redirectUrl.searchParams.set("url", req.query.u);
+      res.redirect(302, redirectUrl.toString());
+    });
     // TTS Standin for Azure
     app.get("/speech", async (req, res) => {
       try {
