@@ -4,7 +4,7 @@ const { customExport } = require("./cdo-expo/index");
 const { checkAuth } = require("../Middleware/auth");
 const link = /(?<=(applab|gamelab)\/)[\w-]+|^[\w-]+$/;
 const shared = ["/turbowarp", "/xhr", "/media", "/speech", "/datablock_storage"];
-const staticAsset = new RegExp(`^/turbowarp/(${["gamelab", "applab"].join("|")})/(.+)`);
+const staticAsset = new RegExp(`^/(${["gamelab", "applab"].join("|")})/(.+)`);
 function projectid(req) {
   let id = String(req.query.u || "").match(link);
   return id === null ? null : id[0];
@@ -27,13 +27,14 @@ class Turbo {
       }
       next();
     });
-    app.get("/turbowarp/:folder", (req, res) => {
+    app.use("/turbowarp", (req,res,next) => {
       let matchStatic = req.path.match(staticAsset);
       if(matchStatic !== null) {
         return res.redirect(`https://raw.githubusercontent.com/WatermelonKatanaDevs/TurboWarp/refs/heads/main/dependencies/${matchStatic[1]}/${matchStatic[2]}`);
+      } else {
+        next();
       }
-      res.status(404).send("No such file");
-    });
+    })
     // app.use("/turbowarp", dir); // remove from service. costly to continue serving static assets for turbowarp
     new Host(app);
     app.get("/turbowarp", (req, res) => {
