@@ -27,7 +27,7 @@ class Turbo {
       }
       next();
     });
-    app.use("/turbowarp", (req, res) => {
+    app.get("/turbowarp/:folder", (req, res) => {
       let matchStatic = req.path.match(staticAsset);
       if(matchStatic !== null) {
         return res.redirect(`https://raw.githubusercontent.com/WatermelonKatanaDevs/TurboWarp/refs/heads/main/dependencies/${matchStatic[1]}/${matchStatic[2]}`);
