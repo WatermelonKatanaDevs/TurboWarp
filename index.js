@@ -4,7 +4,7 @@ const { customExport } = require("./cdo-expo/index");
 const { checkAuth } = require("../Middleware/auth");
 const link = /(?<=(applab|gamelab)\/)[\w-]+|^[\w-]+$/;
 const shared = ["/turbowarp", "/xhr", "/media", "/speech", "/datablock_storage"];
-const staticAsset = new RegExp(`^/(${["gamelab", "applab"].join("|")})/(.+)`);
+const staticAsset = new RegExp(`^/((${["gamelab", "applab"].join("|")})/.+|sandbox.js)`);
 function projectid(req) {
   let id = String(req.query.u || "").match(link);
   return id === null ? null : id[0];
@@ -30,7 +30,7 @@ class Turbo {
     app.use("/turbowarp", (req,res,next) => {
       let matchStatic = req.path.match(staticAsset);
       if(matchStatic !== null) {
-        return res.redirect(`https://raw.githubusercontent.com/WatermelonKatanaDevs/TurboWarp/refs/heads/main/dependencies/${matchStatic[1]}/${matchStatic[2]}`);
+        return res.redirect(`https://raw.githubusercontent.com/WatermelonKatanaDevs/TurboWarp/refs/heads/main/dependencies/${matchStatic[1]}`);
       } else {
         next();
       }
