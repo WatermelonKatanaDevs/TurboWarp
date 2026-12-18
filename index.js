@@ -13,10 +13,6 @@ class Turbo {
   constructor(app, dir) {
     if (!app || typeof app.use !== "function") { throw new Error("App not initalized") }
     app.use(shared, (req, res, next) => {
-      let matchStatic = req.path.match(staticAsset);
-      if(matchStatic !== null) {
-        return res.redirect(`https://raw.githubusercontent.com/WatermelonKatanaDevs/TurboWarp/refs/heads/main/dependencies/${matchStatic[1]}/${matchStatic[2]}`);
-      }
       res.vary("Origin");
       if (req.headers.origin !== "null") {
         return next();
@@ -30,6 +26,13 @@ class Turbo {
         return res.status(204).end();
       }
       next();
+    });
+    app.use("/turbowarp", (req, res) => {
+      let matchStatic = req.path.match(staticAsset);
+      if(matchStatic !== null) {
+        return res.redirect(`https://raw.githubusercontent.com/WatermelonKatanaDevs/TurboWarp/refs/heads/main/dependencies/${matchStatic[1]}/${matchStatic[2]}`);
+      }
+      res.status(404).send("No such file");
     });
     // app.use("/turbowarp", dir); // remove from service. costly to continue serving static assets for turbowarp
     new Host(app);
