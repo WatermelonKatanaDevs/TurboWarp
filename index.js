@@ -30,7 +30,7 @@ class Turbo {
     app.use("/turbowarp", (req,res,next) => {
       let matchStatic = req.path.match(staticAsset);
       if(matchStatic !== null) {
-        return res.redirect(`https://raw.githubusercontent.com/WatermelonKatanaDevs/TurboWarp/refs/heads/main/dependencies/${matchStatic[1]}`);
+        return res.redirect(`https://cdn.jsdelivr.net/gh/WatermelonKatanaDevs/TurboWarp/dependencies/${matchStatic[1]}`);
       } else {
         next();
       }
