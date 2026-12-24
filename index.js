@@ -27,7 +27,7 @@ class Turbo {
       }
       next();
     });
-    const staticAssets = new Redirecter(app, __dirname, "dependencies", "https://raw.githubusercontent.com/WatermelonKatanaDevs/TurboWarp/refs/heads/main/dependencies");
+    const staticAssets = new Redirecter(app, __dirname, "../dependencies", "https://raw.githubusercontent.com/WatermelonKatanaDevs/TurboWarp/refs/heads/main/dependencies");
     // app.use("/turbowarp", dir); // remove from service. costly to continue serving static assets for turbowarp
     new Host(app);
     app.get("/turbowarp", (req, res) => {
