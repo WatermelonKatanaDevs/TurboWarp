@@ -28,14 +28,6 @@ class Turbo {
       next();
     });
     const staticAssets = new Redirecter(app, __dirname, "dependencies", "https://raw.githubusercontent.com/WatermelonKatanaDevs/TurboWarp/refs/heads/main/dependencies");
-    app.use("/turbowarp", (req,res,next) => {
-      let matchStatic = req.path.match(staticAsset);
-      if(matchStatic !== null) {
-        return res.redirect(`https://cdn.jsdelivr.net/gh/WatermelonKatanaDevs/TurboWarp/dependencies/${matchStatic[1]}`);
-      } else {
-        next();
-      }
-    })
     // app.use("/turbowarp", dir); // remove from service. costly to continue serving static assets for turbowarp
     new Host(app);
     app.get("/turbowarp", (req, res) => {
